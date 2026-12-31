@@ -1,5 +1,5 @@
 const FIRST_BATCH_YEAR = 2015;
-const LAST_BATCH_YEAR = 2030;
+const LAST_BATCH_YEAR = 2035;
 
 // Newest first. Keeps growing with the calendar once LAST_BATCH_YEAR has passed.
 export function getBatchYears() {
