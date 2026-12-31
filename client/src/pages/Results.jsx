@@ -5,6 +5,7 @@ import Modal from "../components/Modal.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { api, downloadFile } from "../services/api.js";
 import { useDebouncedValue } from "../hooks/useDebouncedValue.js";
+import { getBatchYears } from "../utils/batchYears.js";
 
 function formatDateTime(value) {
   return value ? new Date(value).toLocaleString() : "Not set";
@@ -131,7 +132,7 @@ export default function Results() {
           <span>Batch year</span>
           <select className="input" value={filters.batchYear} onChange={(event) => updateFilter("batchYear", event.target.value)}>
             <option value="">All batches</option>
-            {Array.from({ length: 15 }, (_, index) => new Date().getFullYear() - index).map((year) => <option key={year} value={year}>{year}</option>)}
+            {getBatchYears().map((year) => <option key={year} value={year}>{year}</option>)}
           </select>
         </label>}
         <label className="space-y-1 text-sm font-semibold text-slate-600 dark:text-slate-300">

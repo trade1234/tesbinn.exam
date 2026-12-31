@@ -5,6 +5,7 @@ import Modal from "../components/Modal.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { api, downloadFile } from "../services/api.js";
 import { useDebouncedValue } from "../hooks/useDebouncedValue.js";
+import { getBatchYears } from "../utils/batchYears.js";
 
 export default function Students() {
   const { isAdmin } = useAuth();
@@ -149,11 +150,7 @@ export default function Students() {
   }
 
   const trainingOptions = courses.length ? courses.map((course) => course.courseName).filter(Boolean) : fallbackTrainingOptions;
-  const currentYear = new Date().getFullYear();
-  const batchYears = [];
-  for (let y = currentYear; y >= 2015; y--) {
-    batchYears.push(y);
-  }
+  const batchYears = getBatchYears();
 
   return (
     <div className="min-w-0 space-y-5">
