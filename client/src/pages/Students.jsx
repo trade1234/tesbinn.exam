@@ -9,6 +9,8 @@ import { getBatchYears } from "../utils/batchYears.js";
 
 export default function Students() {
   const { isAdmin } = useAuth();
+  const batchYears = getBatchYears();
+  const defaultBatchYear = batchYears[0];
   const [rows, setRows] = useState([]);
   const [courses, setCourses] = useState([]);
   const [search, setSearch] = useState("");
@@ -18,7 +20,7 @@ export default function Students() {
   const [modal, setModal] = useState(false);
   const [editingStudent, setEditingStudent] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [form, setForm] = useState({ name: "", batchYear: new Date().getFullYear(), trainingTaken: "", generatePassword: false });
+  const [form, setForm] = useState({ name: "", batchYear: defaultBatchYear, trainingTaken: "", generatePassword: false });
 
   const fallbackTrainingOptions = [
     "Coffee Cupping",
@@ -74,7 +76,7 @@ export default function Students() {
   }
 
   function resetForm() {
-    setForm({ name: "", batchYear: new Date().getFullYear(), trainingTaken: "", generatePassword: false });
+    setForm({ name: "", batchYear: defaultBatchYear, trainingTaken: "", generatePassword: false });
   }
 
   function openModal() {
@@ -99,7 +101,7 @@ export default function Students() {
     setEditingStudent(row);
     setForm({
       name: row.name || "",
-      batchYear: row.batchYear || new Date().getFullYear(),
+      batchYear: row.batchYear ?? defaultBatchYear,
       trainingTaken: row.trainingTaken || "",
       isActive: Boolean(row.isActive),
       generatePassword: false
@@ -150,7 +152,6 @@ export default function Students() {
   }
 
   const trainingOptions = courses.length ? courses.map((course) => course.courseName).filter(Boolean) : fallbackTrainingOptions;
-  const batchYears = getBatchYears();
 
   return (
     <div className="min-w-0 space-y-5">
