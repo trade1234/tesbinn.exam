@@ -5,12 +5,11 @@ import Modal from "../components/Modal.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { api, downloadFile } from "../services/api.js";
 import { useDebouncedValue } from "../hooks/useDebouncedValue.js";
-import { getBatchYears } from "../utils/batchYears.js";
+import { DEFAULT_BATCH_YEAR, getBatchYears } from "../utils/batchYears.js";
 
 export default function Students() {
   const { isAdmin } = useAuth();
   const batchYears = getBatchYears();
-  const defaultBatchYear = batchYears[0];
   const [rows, setRows] = useState([]);
   const [courses, setCourses] = useState([]);
   const [search, setSearch] = useState("");
@@ -20,7 +19,7 @@ export default function Students() {
   const [modal, setModal] = useState(false);
   const [editingStudent, setEditingStudent] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [form, setForm] = useState({ name: "", batchYear: defaultBatchYear, trainingTaken: "", generatePassword: false });
+  const [form, setForm] = useState({ name: "", batchYear: DEFAULT_BATCH_YEAR, trainingTaken: "", generatePassword: false });
 
   const fallbackTrainingOptions = [
     "Coffee Cupping",
@@ -76,7 +75,7 @@ export default function Students() {
   }
 
   function resetForm() {
-    setForm({ name: "", batchYear: defaultBatchYear, trainingTaken: "", generatePassword: false });
+    setForm({ name: "", batchYear: DEFAULT_BATCH_YEAR, trainingTaken: "", generatePassword: false });
   }
 
   function openModal() {
@@ -101,7 +100,7 @@ export default function Students() {
     setEditingStudent(row);
     setForm({
       name: row.name || "",
-      batchYear: row.batchYear ?? defaultBatchYear,
+      batchYear: row.batchYear ?? DEFAULT_BATCH_YEAR,
       trainingTaken: row.trainingTaken || "",
       isActive: Boolean(row.isActive),
       generatePassword: false
